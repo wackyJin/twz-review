@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "round": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "head": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "merge_base": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "worktree_digest": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "base",
+          "head",
+          "merge_base",
+          "path",
+          "rules",
+          "worktree_digest"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "depth": {
+      "enum": [
+        "LIGHT",
+        "STANDARD",
+        "FULL"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "NOT_RUN"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acceptance": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "version",
+          "source",
+          "result",
+          "required",
+          "evidence",
+          "acceptance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "BLOCKING",
+              "IMPORTANT",
+              "NIT"
+            ]
+          },
+          "origin": {
+            "enum": [
+              "INTRODUCED",
+              "WORSENED",
+              "PRE_EXISTING",
+              "UNKNOWN"
+            ]
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "repository",
+              "path",
+              "line"
+            ],
+            "additionalProperties": false
+          },
+          "trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baseline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "votes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "agent": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "enum": [
+                    "SCANNER",
+                    "VERIFIER"
+                  ]
+                },
+                "verdict": {
+                  "enum": [
+                    "CONFIRMED",
+                    "REFUTED",
+                    "INSUFFICIENT"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "agent",
+                "role",
+                "verdict",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "evidence_type": {
+            "enum": [
+              "STATIC_TRACE",
+              "EXECUTED",
+              "BOTH"
+            ]
+          },
+          "status": {
+            "enum": [
+              "CONFIRMED",
+              "CANDIDATE",
+              "FIXED"
+            ]
+          },
+          "suggestion": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "origin",
+          "location",
+          "trigger",
+          "impact",
+          "baseline",
+          "votes",
+          "evidence_type",
+          "status",
+          "suggestion"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dismissed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "BLOCKING",
+              "IMPORTANT",
+              "NIT"
+            ]
+          },
+          "origin": {
+            "enum": [
+              "INTRODUCED",
+              "WORSENED",
+              "PRE_EXISTING",
+              "UNKNOWN"
+            ]
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "repository",
+              "path",
+              "line"
+            ],
+            "additionalProperties": false
+          },
+          "trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baseline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "votes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "agent": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "enum": [
+                    "SCANNER",
+                    "VERIFIER"
+                  ]
+                },
+                "verdict": {
+                  "enum": [
+                    "CONFIRMED",
+                    "REFUTED",
+                    "INSUFFICIENT"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "agent",
+                "role",
+                "verdict",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "evidence_type": {
+            "enum": [
+              "STATIC_TRACE",
+              "EXECUTED",
+              "BOTH"
+            ]
+          },
+          "status": {
+            "const": "DISMISSED"
+          },
+          "suggestion": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "origin",
+          "location",
+          "trigger",
+          "impact",
+          "baseline",
+          "votes",
+          "evidence_type",
+          "status",
+          "suggestion"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "recommendation": {
+      "enum": [
+        "NEEDS_CHANGES",
+        "NOT_VERIFIED",
+        "NO_BLOCKING_FINDINGS"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "round",
+    "repositories",
+    "depth",
+    "checks",
+    "findings",
+    "dismissed",
+    "gaps",
+    "recommendation"
+  ],
+  "additionalProperties": false
+}
