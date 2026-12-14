@@ -431,5 +431,53 @@
     "gaps",
     "recommendation"
   ],
+  "allOf": [
+    {
+      "if": { "properties": { "round": { "const": 1 } } },
+      "then": {
+        "properties": {
+          "findings": { "type": "array", "items": {
+            "type": "object", "properties": { "status": { "not": { "const": "FIXED" } } }
+          } }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          { "properties": { "checks": { "type": "array", "contains": {
+            "type": "object", "properties": {
+              "required": { "const": true },
+              "result": { "const": "FAILED" }
+            }
+          } } } },
+          { "properties": { "findings": { "type": "array", "contains": {
+            "type": "object", "properties": {
+              "status": { "const": "CONFIRMED" },
+              "severity": { "enum": ["BLOCKING", "IMPORTANT"] },
+              "origin": { "enum": ["INTRODUCED", "WORSENED"] }
+            }
+          } } } }
+        ]
+      },
+      "then": { "properties": { "recommendation": { "const": "NEEDS_CHANGES" } } },
+      "else": {
+        "if": {
+          "anyOf": [
+            { "properties": { "checks": { "type": "array", "contains": {
+              "type": "object", "properties": {
+                "required": { "const": true },
+                "result": { "const": "NOT_RUN" }
+              }
+            } } } },
+            { "properties": { "findings": { "type": "array", "contains": {
+              "type": "object", "properties": { "status": { "const": "CANDIDATE" } }
+            } } } }
+          ]
+        },
+        "then": { "properties": { "recommendation": { "const": "NOT_VERIFIED" } } }
+      }
+    }
+  ],
   "additionalProperties": false
 }
