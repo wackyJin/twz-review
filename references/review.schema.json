@@ -6,10 +6,8 @@
       "const": 2
     },
     "round": {
-      "enum": [
-        1,
-        2
-      ]
+      "type": "integer",
+      "minimum": 1
     },
     "repositories": {
       "type": "array",
